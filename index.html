@@ -1488,7 +1488,10 @@
       <!-- Primary Action Footer -->
       <div class="panel-footer">
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="printBtn">Cetak / Simpan PDF (A4)</button>
+          <div class="btn-row-2">
+            <button type="button" class="btn btn-primary" id="printBtn">Cetak A4</button>
+            <button type="button" class="btn btn-gold" id="footerJpgBtn">Unduh JPG</button>
+          </div>
           <div class="btn-row-2">
             <button type="button" class="btn btn-wa" id="sendWaBtn">Kirim WA</button>
             <button type="button" class="btn btn-secondary" id="copyLinkBtn">Salin Link</button>
@@ -1513,7 +1516,8 @@
       <div class="digital-view-wrap hidden" id="digitalViewWrap">
         <div id="digitalCardContainer" style="width:100%;display:flex;justify-content:center;"></div>
         <div class="dig-actions" id="digitalGuestActions">
-          <button type="button" class="btn btn-gold" id="digWaBtn">Kirim via WhatsApp</button>
+          <button type="button" class="btn btn-gold" id="digDownloadJpgBtn">Unduh JPG (HD)</button>
+          <button type="button" class="btn btn-wa" id="digWaBtn">Kirim via WhatsApp</button>
           <button type="button" class="btn btn-secondary" id="digCopyMsgBtn">Salin Pesan WA</button>
         </div>
       </div>
@@ -1986,6 +1990,7 @@
               </div>
               <div class="guest-item-actions">
                 <button type="button" class="btn-xs xs-dig" data-action="digital" data-id="${escapeHtml(g.id)}">Digital</button>
+                <button type="button" class="btn-xs" style="background:#fef3c7;border-color:#f59e0b;color:#78350f;" data-action="jpg" data-id="${escapeHtml(g.id)}">Unduh JPG</button>
                 <button type="button" class="btn-xs xs-wa" data-action="wa" data-id="${escapeHtml(g.id)}">Kirim WA</button>
                 <button type="button" class="btn-xs" data-action="print" data-id="${escapeHtml(g.id)}">Cetak A4</button>
               </div>
@@ -2015,6 +2020,9 @@
             } else if (action === "print") {
               setOutputMode("print");
               render();
+            } else if (action === "jpg") {
+              setOutputMode("digital");
+              downloadDigitalJpg(guest.name, guest.note);
             } else if (action === "wa") {
               openWhatsApp(guest.name, guest.phone, guest.note);
               renderExcelGuestList();
@@ -2509,6 +2517,392 @@
       });
 
       window.addEventListener("resize", applyPreviewScale);
+
+      // =====================================================
+      // CANVAS 2D HIGH-RES JPG GENERATOR (1080px wide)
+      // =====================================================
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = String(text || "").split(/\s+/);
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function loadImageSafe(src) {
+        return new Promise(function (resolve) {
+          const img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { resolve(null); };
+          img.src = src;
+        });
+      }
+
+      async function downloadDigitalJpg(recipientName, recipientNote) {
+        showToast("Membuat gambar JPG HD...");
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+        } catch (e) {}
+
+        const posterImg = await loadImageSafe(POSTER_SRC);
+        const W = 1080;
+        const posterH = posterImg ? Math.round((posterImg.height / posterImg.width) * W) : 0;
+
+        // Pre-measure height cleanly so nothing clips
+        const speakers = [];
+        if (state.mubaligh.trim()) speakers.push({ role: "PENCERAMAH 1", name: state.mubaligh.trim() });
+        if (state.mubaligh2.trim()) speakers.push({ role: "PENCERAMAH 2", name: state.mubaligh2.trim() });
+        if (state.qori.trim()) speakers.push({ role: "QORI", name: state.qori.trim() });
+
+        const H = posterH + 1390 + (speakers.length * 102);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // 1. Rich emerald gradient background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, "#0d5b32");
+        bgGrad.addColorStop(0.45, "#094526");
+        bgGrad.addColorStop(1, "#052c18");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Subtle Islamic 8-point geometric star pattern
+        ctx.save();
+        ctx.strokeStyle = "rgba(217, 182, 94, 0.11)";
+        ctx.lineWidth = 1.6;
+        const step = 120;
+        for (let py = posterH - 40; py < H; py += step) {
+          for (let px = 0; px < W; px += step) {
+            const cx = px + step / 2;
+            const cy = py + step / 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - 42);
+            ctx.lineTo(cx + 14, cy - 14);
+            ctx.lineTo(cx + 42, cy);
+            ctx.lineTo(cx + 14, cy + 14);
+            ctx.lineTo(cx, cy + 42);
+            ctx.lineTo(cx - 14, cy + 14);
+            ctx.lineTo(cx - 42, cy);
+            ctx.lineTo(cx - 14, cy - 14);
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // 3. Soft gold radial glow
+        const glow = ctx.createRadialGradient(W * 0.8, posterH + 220, 40, W * 0.8, posterH + 220, 480);
+        glow.addColorStop(0, "rgba(238, 211, 136, 0.20)");
+        glow.addColorStop(1, "rgba(238, 211, 136, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, posterH, W, H - posterH);
+
+        // 4. Poster Hero Banner with smooth emerald gradient fade
+        if (posterImg) {
+          ctx.drawImage(posterImg, 0, 0, W, posterH);
+          const fade = ctx.createLinearGradient(0, posterH - 130, 0, posterH + 10);
+          fade.addColorStop(0, "rgba(9, 69, 38, 0)");
+          fade.addColorStop(0.65, "rgba(9, 69, 38, 0.78)");
+          fade.addColorStop(1, "#0a4e2b");
+          ctx.fillStyle = fade;
+          ctx.fillRect(0, posterH - 130, W, 140);
+        }
+
+        // 5. Inner ornamental gold frame
+        const fx = 38;
+        const fy = posterH + 16;
+        const fw = W - 76;
+        const footerH = 112;
+        const fh = H - fy - footerH - 26;
+
+        drawRoundedRect(ctx, fx, fy, fw, fh, 30);
+        ctx.fillStyle = "rgba(6, 42, 23, 0.56)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(238, 211, 136, 0.7)";
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+
+        // Corner gold diamonds
+        const corners = [[fx, fy], [fx + fw, fy], [fx, fy + fh], [fx + fw, fy + fh]];
+        corners.forEach(function (pt) {
+          ctx.save();
+          ctx.translate(pt[0], pt[1]);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillStyle = "#eed388";
+          ctx.fillRect(-11, -11, 22, 22);
+          ctx.restore();
+        });
+
+        let y = fy + 64;
+        ctx.textAlign = "center";
+
+        // Kicker
+        ctx.fillStyle = "#eed388";
+        ctx.font = '700 24px "El Messiri", Georgia, serif';
+        ctx.fillText("UNDANGAN RESMI", W / 2, y);
+        y += 28;
+
+        // Diamond Divider
+        const divGrad = ctx.createLinearGradient(W / 2 - 220, y, W / 2 + 220, y);
+        divGrad.addColorStop(0, "rgba(238,211,136,0)");
+        divGrad.addColorStop(0.5, "#eed388");
+        divGrad.addColorStop(1, "rgba(238,211,136,0)");
+        ctx.strokeStyle = divGrad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 220, y);
+        ctx.lineTo(W / 2 + 220, y);
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(W / 2, y);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = "#eed388";
+        ctx.fillRect(-8, -8, 16, 16);
+        ctx.restore();
+        y += 66;
+
+        // Main Title (white gradient)
+        const whiteGrad = ctx.createLinearGradient(0, y - 48, 0, y);
+        whiteGrad.addColorStop(0, "#ffffff");
+        whiteGrad.addColorStop(1, "#cde8d7");
+        ctx.fillStyle = whiteGrad;
+        ctx.font = '800 56px "Cinzel", "Amiri", Georgia, serif';
+        ctx.fillText("TABLIGH AKBAR", W / 2, y);
+        y += 58;
+
+        // Subtitle (gold gradient)
+        const goldGrad = ctx.createLinearGradient(0, y - 42, 0, y);
+        goldGrad.addColorStop(0, "#fff0be");
+        goldGrad.addColorStop(0.6, "#e4be63");
+        goldGrad.addColorStop(1, "#b88b2e");
+        ctx.fillStyle = goldGrad;
+        ctx.font = '800 38px "Cinzel", "El Messiri", Georgia, serif';
+        ctx.fillText("Isra Mi'raj Nabi Muhammad SAW", W / 2, y);
+        y += 44;
+        ctx.fillText(state.hijriBody, W / 2, y);
+        y += 48;
+
+        // Theme Quote
+        ctx.fillStyle = "#e6f5ec";
+        ctx.font = 'italic 400 26px "Amiri", Georgia, serif';
+        const themeLines = wrapCanvasText(ctx, `“${state.temaAcara}”`, fw - 120);
+        themeLines.forEach(function (tl) {
+          ctx.fillText(tl, W / 2, y);
+          y += 35;
+        });
+        y += 22;
+
+        // Guest Box
+        const gbX = fx + 44;
+        const gbW = fw - 88;
+        const gbH = 170;
+        drawRoundedRect(ctx, gbX, y, gbW, gbH, 24);
+        const gbGrad = ctx.createLinearGradient(gbX, y, gbX + gbW, y + gbH);
+        gbGrad.addColorStop(0, "rgba(238, 211, 136, 0.22)");
+        gbGrad.addColorStop(0.5, "rgba(11, 79, 43, 0.55)");
+        gbGrad.addColorStop(1, "rgba(217, 182, 94, 0.24)");
+        ctx.fillStyle = gbGrad;
+        ctx.fill();
+        ctx.strokeStyle = "#e4be63";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = "#eed388";
+        ctx.font = '700 23px "El Messiri", Georgia, serif';
+        ctx.fillText("KEPADA YTH.", W / 2, y + 48);
+
+        const dispName = (recipientName || "Bapak/Ibu/Saudara/i").trim();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = dispName.length > 26
+          ? '700 36px "El Messiri", "Amiri", Georgia, serif'
+          : '700 44px "El Messiri", "Amiri", Georgia, serif';
+        ctx.fillText(dispName, W / 2, y + 104);
+
+        const dispNote = (recipientNote || "Tempat").trim() || "Tempat";
+        ctx.fillStyle = "#d1fae5";
+        ctx.font = '400 27px "Amiri", Georgia, serif';
+        ctx.fillText("di " + dispNote, W / 2, y + 144);
+        y += gbH + 54;
+
+        // Arabic Salam
+        ctx.direction = "rtl";
+        ctx.fillStyle = "#eed388";
+        ctx.font = '700 42px "Amiri", "Traditional Arabic", serif';
+        ctx.fillText("السلام عليكم ورحمة الله وبركاته", W / 2, y);
+        ctx.direction = "ltr";
+        y += 48;
+
+        // Intro text
+        ctx.fillStyle = "#eefbf3";
+        ctx.font = '500 25px "El Messiri", "Amiri", Georgia, serif';
+        const introText = `Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Tabligh Akbar Isra Mi'raj di ${state.tempat}.`;
+        wrapCanvasText(ctx, introText, fw - 100).forEach(function (il) {
+          ctx.fillText(il, W / 2, y);
+          y += 35;
+        });
+        y += 20;
+
+        // 4 Gold Activity Pills (2x2)
+        const pills = ["• HAFLAH IMTIHAN", "• FESTIVAL HADROH", "• SANTUNAN", "• ISTIGHOSAH & TABLIGH AKBAR"];
+        const pw = (fw - 112) / 2;
+        const ph = 54;
+        pills.forEach(function (label, idx) {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const px = fx + 44 + col * (pw + 24);
+          const py = y + row * (ph + 16);
+          drawRoundedRect(ctx, px, py, pw, ph, 27);
+          const pGrad = ctx.createLinearGradient(px, py, px + pw, py + ph);
+          pGrad.addColorStop(0, "#f0d78e");
+          pGrad.addColorStop(1, "#be9234");
+          ctx.fillStyle = pGrad;
+          ctx.fill();
+          ctx.fillStyle = "#062b18";
+          ctx.font = '700 19px "El Messiri", Georgia, serif';
+          ctx.fillText(label, px + pw / 2, py + 34);
+        });
+        y += ph * 2 + 48;
+
+        // Schedule Box
+        const sbX = fx + 44;
+        const sbW = fw - 88;
+        const sbH = 212;
+        drawRoundedRect(ctx, sbX, y, sbW, sbH, 22);
+        ctx.fillStyle = "rgba(6, 48, 27, 0.72)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(238, 211, 136, 0.65)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        const schedRows = [
+          ["HARI/TANGGAL", state.hariTanggal],
+          ["PUKUL", state.pukul],
+          ["TEMPAT", state.tempat]
+        ];
+        ctx.textAlign = "left";
+        schedRows.forEach(function (sr, idx) {
+          const ry = y + 54 + idx * 62;
+          ctx.fillStyle = "#eed388";
+          ctx.font = '700 22px "El Messiri", Georgia, serif';
+          ctx.fillText(sr[0], sbX + 34, ry);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '600 25px "El Messiri", "Amiri", Georgia, serif';
+          ctx.fillText(":  " + sr[1], sbX + 245, ry);
+          if (idx < schedRows.length - 1) {
+            ctx.strokeStyle = "rgba(238, 211, 136, 0.25)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(sbX + 28, ry + 20);
+            ctx.lineTo(sbX + sbW - 28, ry + 20);
+            ctx.stroke();
+          }
+        });
+        y += sbH + 54;
+
+        // Speakers Section
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#eed388";
+        ctx.font = '800 24px "Cinzel", "El Messiri", Georgia, serif';
+        ctx.fillText("BERSAMA", W / 2, y);
+        y += 28;
+
+        speakers.forEach(function (sp) {
+          drawRoundedRect(ctx, fx + 44, y, fw - 88, 86, 18);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(238, 211, 136, 0.45)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = "#eed388";
+          ctx.font = '700 18px "El Messiri", Georgia, serif';
+          ctx.fillText(sp.role, W / 2, y + 32);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '700 27px "El Messiri", "Amiri", Georgia, serif';
+          ctx.fillText(sp.name, W / 2, y + 66);
+          y += 102;
+        });
+
+        y += 28;
+        ctx.fillStyle = "#e6f5ec";
+        ctx.font = '500 23px "El Messiri", "Amiri", Georgia, serif';
+        ctx.fillText("Besar harapan kami atas kehadiran Bapak/Ibu/Saudara/i.", W / 2, y);
+        y += 50;
+
+        ctx.direction = "rtl";
+        ctx.fillStyle = "#eed388";
+        ctx.font = '700 36px "Amiri", "Traditional Arabic", serif';
+        ctx.fillText("والسلام عليكم ورحمة الله وبركاته", W / 2, y);
+        ctx.direction = "ltr";
+        y += 46;
+
+        ctx.fillStyle = "#eed388";
+        ctx.font = '700 20px "Cinzel", "El Messiri", Georgia, serif';
+        ctx.fillText("PANITIA PELAKSANA", W / 2, y);
+        y += 34;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '600 24px "El Messiri", Georgia, serif';
+        ctx.fillText(`${state.ketua} (Ketua)  •  ${state.sekretaris} (Sekretaris)`, W / 2, y);
+
+        // Footer bar
+        ctx.fillStyle = "#f2f7f3";
+        ctx.fillRect(0, H - footerH, W, footerH);
+        ctx.fillStyle = "#d4ae50";
+        ctx.fillRect(0, H - footerH, W, 6);
+
+        ctx.fillStyle = "#0b4628";
+        ctx.font = '700 23px "El Messiri", Georgia, serif';
+        ctx.fillText("Kp. Bojong Nangka, RT 01 RW 10, Desa Rancabango, Kec. Tarogong Kaler – Garut 44151", W / 2, H - 58);
+        ctx.fillStyle = "#166534";
+        ctx.font = '600 21px "El Messiri", Georgia, serif';
+        ctx.fillText(state.kontakKop, W / 2, H - 24);
+
+        // Export JPG
+        const safeName = dispName.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "Tamu";
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = `Undangan_${safeName}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Gambar JPG untuk "${dispName}" berhasil diunduh!`);
+      }
+
+      document.getElementById("digDownloadJpgBtn").addEventListener("click", function () {
+        downloadDigitalJpg(state.guestName, state.guestNote);
+      });
+      document.getElementById("footerJpgBtn").addEventListener("click", function () {
+        downloadDigitalJpg(state.guestName, state.guestNote);
+      });
 
       // Initialize
       syncInputsFromState();
