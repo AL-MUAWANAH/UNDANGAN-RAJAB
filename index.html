@@ -1968,7 +1968,7 @@
           `Penceramah 2: ${state.mubaligh2}`,
           `Qori: ${state.qori}`,
           "",
-          "UNDANGANALMUAWANAH :",
+          "Buka undangan digital lengkap melalui tautan berikut:",
           link,
           "",
           "Atas kehadiran dan partisipasinya, kami ucapkan terima kasih.",
@@ -1977,13 +1977,19 @@
       }
 
       function openWhatsApp(name, phone, note) {
+        const link = buildShareLink(name, note, "digital");
+        if (link.startsWith("file://")) {
+          showToast("Isi dulu Alamat Web GitHub Pages di tab Acara agar link bisa diklik!");
+        }
         const waNum = normalizePhone(phone);
         const msg = encodeURIComponent(buildWaMessage(name, note));
         const url = waNum
           ? `https://wa.me/${waNum}?text=${msg}`
           : `https://wa.me/?text=${msg}`;
         window.open(url, "_blank", "noopener,noreferrer");
-        showToast(waNum ? `Membuka WhatsApp ke ${name}` : "Membuka WhatsApp (pilih kontak)");
+        if (!link.startsWith("file://")) {
+          showToast(waNum ? `Membuka WhatsApp ke ${name}` : "Membuka WhatsApp (pilih kontak)");
+        }
       }
 
       function getBulkNames() {
@@ -2243,9 +2249,6 @@
             <div class="dig-footer">
               <div>Kp. Bojong Nangka, RT 01 RW 10, Desa Rancabango, Kec. Tarogong Kaler – Garut 44151</div>
               <div class="dig-footer-contact">${escapeHtml(state.kontakKop)}</div>
-              <div style="margin-top:6px;">
-                <a href="${escapeHtml(buildShareLink(recipientName, recipientNote, "digital"))}" style="color:#0b4628;font-weight:800;letter-spacing:0.8px;text-decoration:underline;font-size:11px;">UNDANGANALMUAWANAH</a>
-              </div>
             </div>
           </div>
         `;
