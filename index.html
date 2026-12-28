@@ -1185,7 +1185,7 @@
       justify-content: center;
     }
 
-    /* Elegant Subtle Animations & Music Button for Digital Card */
+    /* Complex Continuous Looping Islamic Animations & Music Button */
     @keyframes fadeUpIn {
       from {
         opacity: 0;
@@ -1197,41 +1197,186 @@
       }
     }
 
+    @keyframes kenBurnsLoop {
+      0%, 100% {
+        transform: scale(1) translateY(0);
+      }
+      50% {
+        transform: scale(1.06) translateY(-4px);
+      }
+    }
+
+    @keyframes goldShimmerLoop {
+      0% {
+        transform: translateX(-130%) skewX(-20deg);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.42;
+      }
+      55% {
+        opacity: 0.18;
+      }
+      100% {
+        transform: translateX(240%) skewX(-20deg);
+        opacity: 0;
+      }
+    }
+
     @keyframes goldGlowPulse {
       0%, 100% {
-        box-shadow: inset 0 0 16px rgba(238, 211, 136, 0.12), 0 6px 18px rgba(0, 0, 0, 0.22);
+        box-shadow: inset 0 0 16px rgba(238, 211, 136, 0.14), 0 6px 18px rgba(0, 0, 0, 0.24);
+        border-color: rgba(228, 190, 99, 0.85);
       }
       50% {
-        box-shadow: inset 0 0 24px rgba(238, 211, 136, 0.28), 0 0 22px rgba(238, 211, 136, 0.25);
+        box-shadow: inset 0 0 28px rgba(238, 211, 136, 0.34), 0 0 28px rgba(238, 211, 136, 0.32);
+        border-color: #fff2c2;
       }
     }
 
-    @keyframes floatSparkle {
+    @keyframes borderBreathLoop {
       0%, 100% {
-        transform: translateY(0) scale(1);
-        opacity: 0.35;
+        box-shadow: 0 24px 55px rgba(4, 32, 18, 0.55), 0 0 0 0 rgba(238, 211, 136, 0.15);
       }
       50% {
-        transform: translateY(-12px) scale(1.25);
-        opacity: 0.9;
+        box-shadow: 0 28px 65px rgba(4, 32, 18, 0.65), 0 0 24px 2px rgba(238, 211, 136, 0.28);
       }
     }
 
-    @keyframes discSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    @keyframes diamondTwinkle {
+      0%, 100% {
+        transform: rotate(45deg) scale(1);
+        filter: brightness(1);
+      }
+      50% {
+        transform: rotate(45deg) scale(1.24);
+        filter: brightness(1.35);
+      }
+    }
+
+    @keyframes riseSparkleLoop {
+      0% {
+        transform: translateY(18px) translateX(0) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(-28px) translateX(8px) scale(1.2);
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-76px) translateX(-6px) scale(0.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pillFloatLoop {
+      0%, 100% {
+        transform: translateY(0);
+        filter: brightness(1);
+      }
+      50% {
+        transform: translateY(-2.5px);
+        filter: brightness(1.08);
+      }
+    }
+
+    @keyframes titleGlowLoop {
+      0%, 100% {
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+      }
+      50% {
+        filter: drop-shadow(0 0 14px rgba(247, 224, 152, 0.65));
+      }
+    }
+
+    @keyframes mandalaSpinLoop {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes eqBarBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
     }
 
     .digital-card {
-      animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both, borderBreathLoop 5s ease-in-out infinite;
+    }
+
+    .dig-poster-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 240, 190, 0.28) 50%, transparent 100%);
+      pointer-events: none;
+      animation: goldShimmerLoop 5.5s ease-in-out infinite;
+      z-index: 3;
     }
 
     .dig-poster-img {
-      animation: fadeUpIn 0.9s ease both;
+      animation: kenBurnsLoop 14s ease-in-out infinite;
+      transform-origin: center center;
+    }
+
+    .dig-mandala-glow {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(238, 211, 136, 0.16);
+      box-shadow: inset 0 0 50px rgba(238, 211, 136, 0.08);
+      pointer-events: none;
+      z-index: 0;
+      animation: mandalaSpinLoop 48s linear infinite;
+    }
+
+    .dig-corner {
+      animation: diamondTwinkle 3.2s ease-in-out infinite;
+    }
+    .dig-corner.tr { animation-delay: 0.8s; }
+    .dig-corner.br { animation-delay: 1.6s; }
+    .dig-corner.bl { animation-delay: 2.4s; }
+
+    .dig-ornament-diamond {
+      animation: diamondTwinkle 2.8s ease-in-out infinite;
+    }
+
+    .dig-title-gold {
+      animation: titleGlowLoop 3.4s ease-in-out infinite;
     }
 
     .dig-guest-box {
-      animation: goldGlowPulse 3.6s ease-in-out infinite;
+      animation: goldGlowPulse 3.2s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dig-guest-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 245, 200, 0.18) 50%, transparent 100%);
+      pointer-events: none;
+      animation: goldShimmerLoop 4.8s ease-in-out infinite 1.2s;
+    }
+
+    .dig-pill {
+      animation: pillFloatLoop 3.6s ease-in-out infinite;
+    }
+    .dig-pill:nth-child(2) { animation-delay: 0.45s; }
+    .dig-pill:nth-child(3) { animation-delay: 0.9s; }
+    .dig-pill:nth-child(4) { animation-delay: 1.35s; }
+
+    .dig-salam {
+      animation: titleGlowLoop 4s ease-in-out infinite;
     }
 
     .dig-sparkle {
@@ -1239,15 +1384,17 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: radial-gradient(circle, #fff3c4 0%, #d9b65e 60%, transparent 100%);
+      background: radial-gradient(circle, #fff5cc 0%, #d9b65e 60%, transparent 100%);
       pointer-events: none;
-      z-index: 2;
-      animation: floatSparkle 4.2s ease-in-out infinite;
+      z-index: 4;
+      animation: riseSparkleLoop 5.5s ease-in-out infinite;
     }
-    .dig-sparkle.s1 { top: 28%; left: 10%; animation-delay: 0s; }
-    .dig-sparkle.s2 { top: 44%; right: 9%; animation-delay: 1.1s; width: 6px; height: 6px; }
-    .dig-sparkle.s3 { top: 68%; left: 8%; animation-delay: 2.2s; }
-    .dig-sparkle.s4 { top: 82%; right: 12%; animation-delay: 0.7s; }
+    .dig-sparkle.s1 { top: 30%; left: 10%; animation-delay: 0s; }
+    .dig-sparkle.s2 { top: 46%; right: 9%; animation-delay: 1.2s; width: 6px; height: 6px; }
+    .dig-sparkle.s3 { top: 64%; left: 14%; animation-delay: 2.3s; width: 4px; height: 4px; }
+    .dig-sparkle.s4 { top: 76%; right: 14%; animation-delay: 0.8s; width: 6px; height: 6px; }
+    .dig-sparkle.s5 { top: 55%; left: 50%; animation-delay: 1.8s; width: 4px; height: 4px; }
+    .dig-sparkle.s6 { top: 86%; left: 26%; animation-delay: 3.1s; width: 5px; height: 5px; }
 
     .dig-music-btn {
       position: absolute;
@@ -1257,8 +1404,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 1.5px solid rgba(238, 211, 136, 0.85);
-      background: rgba(6, 43, 24, 0.78);
+      border: 1.5px solid rgba(238, 211, 136, 0.9);
+      background: rgba(6, 43, 24, 0.84);
       color: #eed388;
       padding: 6px 11px;
       border-radius: 999px;
@@ -1267,22 +1414,44 @@
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(4px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       transition: all 0.2s ease;
     }
 
     .dig-music-btn:hover {
-      background: rgba(14, 84, 48, 0.92);
+      background: rgba(14, 84, 48, 0.95);
     }
 
-    .dig-music-icon {
-      display: inline-block;
-      font-size: 12px;
-      line-height: 1;
+    .dig-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
     }
 
-    .dig-music-btn.playing .dig-music-icon {
-      animation: discSpin 3.5s linear infinite;
+    .dig-eq span {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: #eed388;
+    }
+
+    .dig-music-btn.playing .dig-eq span {
+      animation: eqBarBounce 0.75s ease-in-out infinite;
+    }
+    .dig-music-btn.playing .dig-eq span:nth-child(2) { animation-delay: 0.2s; }
+    .dig-music-btn.playing .dig-eq span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Hidden YouTube Audio Container */
+    #ytMusicHost {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     /* Toast */
@@ -1626,6 +1795,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="ytMusicHost"></div>
 
   <script>
     (function () {
@@ -1798,7 +1968,7 @@
           `Penceramah 2: ${state.mubaligh2}`,
           `Qori: ${state.qori}`,
           "",
-          "Buka undangan digital lengkap melalui tautan berikut:",
+          "UNDANGANALMUAWANAH :",
           link,
           "",
           "Atas kehadiran dan partisipasinya, kami ucapkan terima kasih.",
@@ -1971,14 +2141,17 @@
 
         return `
           <div class="digital-card">
-            <button type="button" class="dig-music-btn ${isMusicPlaying ? "playing" : ""}" id="digMusicToggleBtn" aria-label="Putar atau hentikan instrumen musik Islami">
-              <span class="dig-music-icon">${isMusicPlaying ? "&#9835;" : "&#9834;"}</span>
+            <button type="button" class="dig-music-btn ${isMusicPlaying ? "playing" : ""}" id="digMusicToggleBtn" aria-label="Putar atau hentikan musik latar">
+              <span class="dig-eq"><span></span><span></span><span></span></span>
               <span>${isMusicPlaying ? "Musik ON" : "Musik"}</span>
             </button>
+            <div class="dig-mandala-glow"></div>
             <span class="dig-sparkle s1"></span>
             <span class="dig-sparkle s2"></span>
             <span class="dig-sparkle s3"></span>
             <span class="dig-sparkle s4"></span>
+            <span class="dig-sparkle s5"></span>
+            <span class="dig-sparkle s6"></span>
             <div class="dig-poster-wrap">
               <img class="dig-poster-img" src="${POSTER_SRC}" alt="Banner Peringatan Isra Mi'raj Nabi Muhammad SAW Al-Muawanah" />
               <div class="dig-poster-fade"></div>
@@ -2070,6 +2243,9 @@
             <div class="dig-footer">
               <div>Kp. Bojong Nangka, RT 01 RW 10, Desa Rancabango, Kec. Tarogong Kaler – Garut 44151</div>
               <div class="dig-footer-contact">${escapeHtml(state.kontakKop)}</div>
+              <div style="margin-top:6px;">
+                <a href="${escapeHtml(buildShareLink(recipientName, recipientNote, "digital"))}" style="color:#0b4628;font-weight:800;letter-spacing:0.8px;text-decoration:underline;font-size:11px;">UNDANGANALMUAWANAH</a>
+              </div>
             </div>
           </div>
         `;
@@ -2634,127 +2810,105 @@
       window.addEventListener("resize", applyPreviewScale);
 
       // =====================================================
-      // WEB AUDIO API: SERENE ISLAMIC AMBIENT INSTRUMENTAL
-      // (Hijaz scale soft plucked oud + warm pad, 100% offline)
+      // YOUTUBE IFRAME API BACKGROUND MUSIC (5F_OGjq6b5E)
+      // Looping & Auto-play on load + first interaction
       // =====================================================
-      let audioCtx = null;
-      let musicInterval = null;
-      let musicMasterGain = null;
+      const YT_VIDEO_ID = "5F_OGjq6b5E";
+      let ytPlayer = null;
+      let ytApiReady = false;
       let isMusicPlaying = false;
-
-      // D Hijaz scale frequencies (D3, Eb3, F#3, G3, A3, Bb3, C#4, D4, Eb4, F#4, A4)
-      const HIJAZ_NOTES = [
-        146.83, 155.56, 185.00, 196.00, 220.00, 233.08,
-        277.18, 293.66, 311.13, 369.99, 440.00
-      ];
-      const MELODY_SEQ = [7, 8, 9, 7, 5, 4, 2, 4, 5, 7, 9, 10, 9, 7, 5, 4, 2, 0];
-      let noteStep = 0;
-
-      function ensureAudioCtx() {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return null;
-          audioCtx = new AC();
-          musicMasterGain = audioCtx.createGain();
-          musicMasterGain.gain.value = 0.16;
-          musicMasterGain.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(function () {});
-        }
-        return audioCtx;
-      }
-
-      function playOudNote(freq, startTime, duration, volume) {
-        if (!audioCtx || !musicMasterGain) return;
-        const osc = audioCtx.createOscillator();
-        const over = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const g = audioCtx.createGain();
-
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, startTime);
-        over.type = "sine";
-        over.frequency.setValueAtTime(freq * 2, startTime);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1400, startTime);
-        filter.frequency.exponentialRampToValueAtTime(420, startTime + duration);
-
-        g.gain.setValueAtTime(0.001, startTime);
-        g.gain.linearRampToValueAtTime(volume, startTime + 0.045);
-        g.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
-
-        osc.connect(filter);
-        over.connect(filter);
-        filter.connect(g);
-        g.connect(musicMasterGain);
-
-        osc.start(startTime);
-        over.start(startTime);
-        osc.stop(startTime + duration + 0.05);
-        over.stop(startTime + duration + 0.05);
-      }
-
-      function playWarmPad(freq, startTime, duration) {
-        if (!audioCtx || !musicMasterGain) return;
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, startTime);
-
-        g.gain.setValueAtTime(0.001, startTime);
-        g.gain.linearRampToValueAtTime(0.11, startTime + 0.9);
-        g.gain.linearRampToValueAtTime(0.08, startTime + duration - 0.9);
-        g.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
-
-        osc.connect(g);
-        g.connect(musicMasterGain);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.1);
-      }
+      let wantAutoPlay = true;
 
       function updateMusicButtonUI() {
         const btn = document.getElementById("digMusicToggleBtn");
         if (!btn) return;
         btn.classList.toggle("playing", isMusicPlaying);
-        btn.innerHTML = `<span class="dig-music-icon">${isMusicPlaying ? "&#9835;" : "&#9834;"}</span><span>${isMusicPlaying ? "Musik ON" : "Musik"}</span>`;
+        btn.innerHTML = `<span class="dig-eq"><span></span><span></span><span></span></span><span>${isMusicPlaying ? "Musik ON" : "Musik"}</span>`;
       }
 
-      function startIslamicMusic() {
-        const ctx = ensureAudioCtx();
-        if (!ctx) {
-          showToast("Browser tidak mendukung audio");
+      function loadYouTubeApi() {
+        if (window.YT && window.YT.Player) {
+          initYouTubePlayer();
           return;
         }
-        if (musicInterval) clearInterval(musicInterval);
-        isMusicPlaying = true;
-        updateMusicButtonUI();
+        if (document.getElementById("yt-iframe-api-script")) return;
+        const tag = document.createElement("script");
+        tag.id = "yt-iframe-api-script";
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(tag);
+      }
 
-        const playStep = function () {
-          if (!isMusicPlaying || !audioCtx) return;
-          const now = audioCtx.currentTime;
-          const idx = MELODY_SEQ[noteStep % MELODY_SEQ.length];
-          playOudNote(HIJAZ_NOTES[idx], now, 1.85, 0.34);
-
-          if (noteStep % 4 === 0) {
-            playWarmPad(146.83, now, 3.8); // D3 drone
-            playWarmPad(220.00, now, 3.8); // A3 fifth
-          } else if (noteStep % 4 === 2) {
-            playOudNote(HIJAZ_NOTES[0], now, 1.6, 0.16);
+      function initYouTubePlayer() {
+        if (ytPlayer || !window.YT || !window.YT.Player) return;
+        ytPlayer = new window.YT.Player("ytMusicHost", {
+          height: "1",
+          width: "1",
+          videoId: YT_VIDEO_ID,
+          playerVars: {
+            autoplay: 1,
+            loop: 1,
+            playlist: YT_VIDEO_ID,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0
+          },
+          events: {
+            onReady: function (ev) {
+              ytApiReady = true;
+              if (wantAutoPlay && (state.outputMode === "digital" || isGuestDigitalOnly)) {
+                try {
+                  ev.target.setVolume(65);
+                  ev.target.playVideo();
+                } catch (e) {}
+              }
+            },
+            onStateChange: function (ev) {
+              if (!window.YT || !window.YT.PlayerState) return;
+              if (ev.data === window.YT.PlayerState.PLAYING) {
+                isMusicPlaying = true;
+                updateMusicButtonUI();
+              } else if (ev.data === window.YT.PlayerState.PAUSED) {
+                isMusicPlaying = false;
+                updateMusicButtonUI();
+              } else if (ev.data === window.YT.PlayerState.ENDED) {
+                try {
+                  ev.target.seekTo(0);
+                  ev.target.playVideo();
+                } catch (e) {}
+              }
+            }
           }
-          noteStep++;
-        };
+        });
+      }
 
-        playStep();
-        musicInterval = setInterval(playStep, 920);
+      window.onYouTubeIframeAPIReady = function () {
+        initYouTubePlayer();
+      };
+
+      function startIslamicMusic() {
+        wantAutoPlay = true;
+        loadYouTubeApi();
+        if (ytPlayer && ytApiReady) {
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(65);
+            ytPlayer.playVideo();
+            isMusicPlaying = true;
+            updateMusicButtonUI();
+          } catch (e) {}
+        }
       }
 
       function stopIslamicMusic() {
+        wantAutoPlay = false;
         isMusicPlaying = false;
-        if (musicInterval) {
-          clearInterval(musicInterval);
-          musicInterval = null;
+        if (ytPlayer && ytApiReady) {
+          try {
+            ytPlayer.pauseVideo();
+          } catch (e) {}
         }
         updateMusicButtonUI();
       }
@@ -2762,23 +2916,26 @@
       function toggleIslamicMusic() {
         if (isMusicPlaying) {
           stopIslamicMusic();
-          showToast("Instrumen musik dihentikan");
+          showToast("Musik latar dijeda");
         } else {
           startIslamicMusic();
-          showToast("Instrumen Islami diputar");
+          showToast("Memutar musik YouTube...");
         }
       }
 
-      // Auto-start gentle music on first user tap when viewing guest-only digital invitation
-      if (isGuestDigitalOnly) {
-        const autoStartOnce = function () {
-          if (!isMusicPlaying) startIslamicMusic();
-          document.removeEventListener("click", autoStartOnce);
-          document.removeEventListener("touchstart", autoStartOnce);
-        };
-        document.addEventListener("click", autoStartOnce);
-        document.addEventListener("touchstart", autoStartOnce);
+      // Immediately prepare YouTube music and unlock autoplay on first tap if browser blocks it
+      if (state.outputMode === "digital" || isGuestDigitalOnly) {
+        loadYouTubeApi();
       }
+      const unlockAudioOnce = function () {
+        if (wantAutoPlay && !isMusicPlaying && (state.outputMode === "digital" || isGuestDigitalOnly)) {
+          startIslamicMusic();
+        }
+        document.removeEventListener("click", unlockAudioOnce);
+        document.removeEventListener("touchstart", unlockAudioOnce);
+      };
+      document.addEventListener("click", unlockAudioOnce);
+      document.addEventListener("touchstart", unlockAudioOnce);
 
       // =====================================================
       // CANVAS 2D HIGH-RES JPG GENERATOR (1080px wide)
