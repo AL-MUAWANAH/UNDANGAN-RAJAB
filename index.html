@@ -1731,6 +1731,7 @@
         <div class="field">
           <label for="nomorInput">Nomor Surat</label>
           <input type="text" id="nomorInput" />
+          <label style="display:flex;align-items:center;gap:6px;margin-top:6px"><input type="checkbox" id="autoNomorInput" style="width:auto" checked /> Otomatis berbeda untuk setiap penerima</label>
         </div>
         <div class="field">
           <label for="lampiranInput">Lampiran</label>
@@ -1846,6 +1847,7 @@
         temaAcara: "Menjadikan sholat sebagai inti kehidupan dan momentum menguatkan tauhid untuk menghadapi bulan suci Ramadhan.",
         hijriBody: "1448 H",
         nomor: "004/PHBI-ALMU/XII/2026",
+        autoNomor: true,
         lampiran: "-",
         perihal: "Undangan",
         tanggalSurat: "Bojong Nangka, 28 Desember 2026",
@@ -1925,6 +1927,7 @@
             temaAcara: state.temaAcara,
             hijriBody: state.hijriBody,
             nomor: state.nomor,
+            autoNomor: state.autoNomor,
             lampiran: state.lampiran,
             perihal: state.perihal,
             tanggalSurat: state.tanggalSurat,
@@ -2031,7 +2034,15 @@
           .filter(function (line) { return line.length > 0; });
       }
 
-      function buildPrintPageHtml(recipientName, recipientNote) {
+      function nomorUntukUrutan(urutan) {
+        const base = String(state.nomor || "");
+        if (!state.autoNomor || urutan === 0) return base;
+        return base.replace(/\d+/, function (angka) {
+          return String(Number(angka) + urutan).padStart(angka.length, "0");
+        });
+      }
+
+      function buildPrintPageHtml(recipientName, recipientNote, nomorSurat) {
         const trimmedName = (recipientName || "").trim();
         const trimmedNote = (recipientNote || "Tempat").trim() || "Tempat";
         const isEmpty = trimmedName.length === 0;
@@ -2078,7 +2089,7 @@
                 <tr>
                   <td class="label">Nomor</td>
                   <td class="colon">:</td>
-                  <td>${escapeHtml(state.nomor)}</td>
+                  <td>${escapeHtml(nomorSurat)}</td>
                 </tr>
                 <tr>
                   <td class="label">Lampiran</td>
@@ -2399,8 +2410,8 @@
         } else {
           itemsToPrint = [{ name: state.guestName, note: state.guestNote || "Tempat" }];
         }
-        container.innerHTML = itemsToPrint.map(function (it) {
-          return buildPrintPageHtml(it.name, it.note);
+        container.innerHTML = itemsToPrint.map(function (it, index) {
+          return buildPrintPageHtml(it.name, it.note, nomorUntukUrutan(index));
         }).join("");
 
         // Render Digital View
@@ -2643,6 +2654,7 @@
         document.getElementById("temaAcaraInput").value = state.temaAcara;
         document.getElementById("hijriBodyInput").value = state.hijriBody;
         document.getElementById("nomorInput").value = state.nomor;
+        document.getElementById("autoNomorInput").checked = !!state.autoNomor;
         document.getElementById("lampiranInput").value = state.lampiran;
         document.getElementById("perihalInput").value = state.perihal;
         document.getElementById("tanggalSuratInput").value = state.tanggalSurat;
@@ -2789,6 +2801,12 @@
         state.printSource = "bulk";
         render();
         showToast("Contoh 3 nama berhasil dimuat");
+      });
+
+      document.getElementById("autoNomorInput").addEventListener("change", function (e) {
+        state.autoNomor = e.target.checked;
+        saveState();
+        render();
       });
 
       // Detail Fields
