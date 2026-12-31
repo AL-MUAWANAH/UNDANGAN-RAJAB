@@ -561,11 +561,11 @@
       min-height: 297mm;
       background: #ffffff;
       color: #000000;
-      padding: 14mm 18mm 18mm 18mm;
+      padding: 15mm 20mm 20mm 20mm;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
       font-family: "Calibri", "Arial", "Helvetica Neue", sans-serif;
-      font-size: 12pt;
-      line-height: 1.45;
+      font-size: 11.5pt;
+      line-height: 1.15;
       position: relative;
     }
 
@@ -671,8 +671,8 @@
 
     .recipient-block {
       margin-left: 25mm;
-      margin-bottom: 18px;
-      font-size: 11.5pt;
+      margin-bottom: 10px;
+      font-size: 11pt;
       line-height: 1.45;
     }
 
@@ -699,18 +699,18 @@
       font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Times New Roman", serif;
       font-size: 15.5pt;
       direction: rtl;
-      margin: 10px 0 10px;
-      line-height: 1.6;
+      margin: 5px 0 6px;
+      line-height: 1.25;
     }
 
     .letter-body {
-      font-size: 11.5pt;
-      line-height: 1.48;
+      font-size: 11pt;
+      line-height: 1.2;
       text-align: justify;
     }
 
     .letter-body p {
-      margin: 0 0 8px;
+      margin: 0 0 5px;
     }
 
     .letter-body p.opening {
@@ -723,13 +723,13 @@
 
     .details-table {
       border-collapse: collapse;
-      margin: 14px 0 18px 14mm;
-      font-size: 11.5pt;
-      line-height: 1.48;
+      margin: 7px 0 9px 10mm;
+      font-size: 11pt;
+      line-height: 1.2;
     }
 
     .details-table td {
-      padding: 2px 4px 2px 0;
+      padding: 1px 4px 1px 0;
       vertical-align: top;
     }
 
@@ -743,7 +743,7 @@
     }
 
     .signature-section {
-      margin-top: 26px;
+      margin-top: 12px;
       text-align: center;
       font-size: 11.5pt;
       break-inside: avoid;
@@ -757,9 +757,41 @@
     .sig-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8mm;
+      gap: 5mm;
       align-items: end;
-      margin-top: 4px;
+      margin-top: 3px;
+    }
+
+    .sig-group {
+      min-width: 0;
+      grid-column: 1 / span 2;
+      text-align: center;
+      justify-self: stretch;
+    }
+
+    .sig-group > .sig-heading {
+      width: 100%;
+      text-align: center;
+    }
+
+    .sig-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+
+    .sig-rw {
+      padding-top: 0;
+    }
+
+    .sig-wet-space {
+      height: 22mm;
+      width: 100%;
+    }
+
+    .sig-heading {
+      margin-bottom: 4px;
+      font-weight: 400;
     }
 
     .sig-box {
@@ -1548,10 +1580,10 @@
         min-height: 297mm !important;
         box-shadow: none !important;
         margin: 0 !important;
-        padding: 14mm 18mm 14mm 18mm !important;
+        padding: 15mm 20mm 20mm 20mm !important;
         page-break-after: always;
         break-after: page;
-        overflow: hidden;
+        overflow: visible;
       }
 
       .a4-page:last-child {
@@ -1818,11 +1850,11 @@
         perihal: "Undangan",
         tanggalSurat: "Bojong Nangka, 28 Desember 2026",
         hariTanggal: "Minggu, 10 Januari 2027 (Malam Senin)",
-        pukul: "19:30 WIB (Ba'da Isya) s/d Selesai",
+        pukul: "19.30 WIB (Ba'da Isya) s.d. Selesai",
         tempat: "Pondok Pesantren Al-Muawanah",
-        mubaligh: "KH. R. Maki Muhidin Maolani, S.Pd.",
-        mubaligh2: "Ust. Suhana, S.Sy., M.Pd., Gr.",
-        qori: "Ustadz Fajri Maulana",
+        mubaligh: "Ust. Suhana, S.Sy., M.Pd., Gr.",
+        mubaligh2: "Ust. Fajri Maulana",
+        qori: "Ust. Fajri Maulana",
         ketua: "H. Mamat",
         sekretaris: "Sansan Saepuloh",
         baseUrl: "",
@@ -2063,7 +2095,7 @@
             </div>
 
             <div class="recipient-block">
-              <div>Kepada Yth. : <span class="${nameClasses.join(" ")}">${displayRecipient}</span></div>
+              <div>Yth. <span class="${nameClasses.join(" ")}">${displayRecipient}</span></div>
               <div>di</div>
               <div>${escapeHtml(trimmedNote)}</div>
             </div>
@@ -2071,12 +2103,12 @@
             <div class="salam-arabic">السلام عليكم ورحمة الله وبركاته</div>
 
             <div class="letter-body">
-              <p class="opening">Dengan Hormat,</p>
+              <p class="opening">Dengan hormat,</p>
               <p class="indent">
-                Puji syukur kita panjatkan kepada Allah SWT atas Rahmat dan Hidayah-Nya, Sholawat serta salam semoga tetap tercurahkan kepada Nabi Muhammad SAW, keluarga, sahabat, dan pengikutnya, Amin.
+                Puji syukur kita panjatkan kepada Allah SWT atas rahmat dan hidayah-Nya, selawat serta salam semoga tetap tercurahkan kepada Nabi Muhammad SAW, keluarga, sahabat, dan pengikutnya. Amin.
               </p>
               <p class="indent">
-                Sehubungan akan dilaksanakannya acara Isra Mi'raj Nabi Muhammad SAW ${escapeHtml(state.hijriBody)} kami mengundang Bapak/Ibu/Saudara/i untuk berkenan menghadiri kegiatan Tabligh Akbar yang insya Allah akan dilaksanakan pada :
+                Sehubungan akan dilaksanakannya acara Isra Mi'raj Nabi Muhammad SAW ${escapeHtml(state.hijriBody)}, kami mengundang Bapak/Ibu/Saudara/i untuk berkenan menghadiri kegiatan Tabligh Akbar yang insya Allah akan dilaksanakan pada:
               </p>
             </div>
 
@@ -2115,29 +2147,33 @@
 
             <div class="letter-body">
               <p class="indent">
-                Demikian surat undangan ini kami buat, besar harapan kami semoga Bapak/Ibu/Saudara/i berkenan untuk hadir pada waktunya. Atas perhatian dan partisipasinya kami ucapkan terima kasih.
+                Demikian surat undangan ini kami sampaikan. Besar harapan kami agar Bapak/Ibu/Saudara/i berkenan hadir tepat pada waktunya. Atas perhatian dan partisipasinya, kami ucapkan terima kasih.
               </p>
             </div>
 
             <div class="salam-arabic" style="margin-top: 22px; margin-bottom: 14px;">والسلام عليكم ورحمة الله وبركاته</div>
 
             <section class="signature-section">
-              <div class="sig-heading">Panitia Pelaksana</div>
               <div class="sig-grid">
-                <div class="sig-box">
-                  ${stampHtml}
-                  ${sigMamatHtml}
-                  <div class="sig-name">${escapeHtml(state.ketua)}</div>
-                  <div class="sig-role">Ketua Panitia</div>
+                <div class="sig-group">
+                  <div class="sig-heading">Panitia Pelaksana</div>
+                  <div class="sig-pair">
+                    <div class="sig-box">
+                      ${stampHtml}
+                      ${sigMamatHtml}
+                      <div class="sig-name">${escapeHtml(state.ketua)}</div>
+                      <div class="sig-role">Ketua Panitia</div>
+                    </div>
+                    <div class="sig-box">
+                      ${sigSansanHtml}
+                      <div class="sig-name">${escapeHtml(state.sekretaris)}</div>
+                      <div class="sig-role">Sekretaris</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="sig-box">
-                  ${sigSansanHtml}
-                  <div class="sig-name">${escapeHtml(state.sekretaris)}</div>
-                  <div class="sig-role">Sekretaris</div>
-                </div>
-                <div class="sig-box">
-                  <div class="sig-heading">Mengetahui Ketua RW 10</div>
-                  <div class="sig-img-wrap" aria-label="Ruang tanda tangan kosong"></div>
+                <div class="sig-box sig-rw">
+                  <div class="sig-heading">Mengetahui,</div>
+                  <div class="sig-img-wrap sig-wet-space" aria-label="Ruang tanda tangan basah kosong"></div>
                   <div class="sig-name">H. Tondi Hidayat</div>
                   <div class="sig-role">Ketua RW 10</div>
                 </div>
