@@ -756,8 +756,8 @@
 
     .sig-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20mm;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8mm;
       align-items: end;
       margin-top: 4px;
     }
@@ -2135,12 +2135,12 @@
                   <div class="sig-name">${escapeHtml(state.sekretaris)}</div>
                   <div class="sig-role">Sekretaris</div>
                 </div>
-              </div>
-              <div class="sig-box" style="margin-top: 22px; grid-column: 1 / -1;">
-                <div class="sig-heading">Mengetahui,</div>
-                <div class="sig-role">RW 10</div>
-                <div style="height: 22mm;"></div>
-                <div class="sig-name">H. Tondi Hidayat</div>
+                <div class="sig-box">
+                  <div class="sig-heading">Mengetahui Ketua RW 10</div>
+                  <div class="sig-img-wrap" aria-label="Ruang tanda tangan kosong"></div>
+                  <div class="sig-name">H. Tondi Hidayat</div>
+                  <div class="sig-role">Ketua RW 10</div>
+                </div>
               </div>
             </section>
           </article>
