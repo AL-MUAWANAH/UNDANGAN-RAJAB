@@ -577,7 +577,7 @@
     }
 
     .kop-logo {
-      width: 38mm;
+      width: 30mm;
       height: auto;
       display: block;
       flex-shrink: 0;
@@ -624,10 +624,10 @@
 
     .kop-border {
       border-top: 1px solid #000;
-      border-bottom: 3.5px solid #000;
+      border-bottom: 3px solid #000;
       height: 5px;
       margin-top: 2px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .meta-row {
@@ -635,7 +635,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
       font-size: 11.5pt;
       line-height: 1.38;
     }
@@ -670,8 +670,8 @@
     }
 
     .recipient-block {
-      margin-left: 25mm;
-      margin-bottom: 10px;
+      margin-left: 20mm;
+      margin-bottom: 8px;
       font-size: 11pt;
       line-height: 1.45;
     }
@@ -755,16 +755,16 @@
     }
 
     .sig-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5mm;
-      align-items: end;
+      display: flex;
+      flex-direction: column;
+      gap: 8mm;
+      align-items: stretch;
       margin-top: 3px;
     }
 
     .sig-group {
       min-width: 0;
-      grid-column: 1 / span 2;
+      width: 100%;
       text-align: center;
       justify-self: stretch;
     }
@@ -782,6 +782,8 @@
 
     .sig-rw {
       padding-top: 0;
+      width: 100%;
+      margin-top: 0;
     }
 
     .sig-wet-space {
@@ -2106,7 +2108,7 @@
             </div>
 
             <div class="recipient-block">
-              <div>Yth. <span class="${nameClasses.join(" ")}">${displayRecipient}</span></div>
+              <div>Kepada Yth. <span class="${nameClasses.join(" ")}">${displayRecipient}</span></div>
               <div>di</div>
               <div>${escapeHtml(trimmedNote)}</div>
             </div>
